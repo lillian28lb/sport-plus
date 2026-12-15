@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-title" content="Sport+">
 <meta name="application-name" content="Sport+">
-<meta name="build" content="202612152330">
+<meta name="build" content="202612152335">
 <script>(function(){if(!/github\.io$/.test(location.hostname))return;if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});var B=document.querySelector('meta[name=build]').content;function chk(){fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var m=h.match(/name="build" content="([^"]+)"/);if(!m||m[1]===B)return;try{if(localStorage.getItem('sp-upd')===m[1])return;localStorage.setItem('sp-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+m[1])}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()})})();</script>
 <title>Sport+</title>
 <link rel="icon" href="icon-192.png">
@@ -571,7 +571,7 @@ async function cPut(o){if(!sb||!me||!o||!o.id)return;qAdd('up',o.id);const{error
 async function cDel(o){if(!sb||!me||!o||!o.id)return;qAdd('del',o.id);const{error}=await sb.from('docs').delete().eq('user_id',me.id).eq('id',o.id);if(!error)qDone('del',o.id)}
 async function cSync(){if(!sb||!me)return;const q=qGet(),loc=allItems();
  for(const id of q.up){const o=loc.find(x=>x.id===id);if(o)await cPut(o);else qDone('up',id)}for(const id of q.del)await cDel({id});
- const{data,error}=await sb.from('docs').select('id,data').limit(5000);if(error){problem='Sauvegarde en ligne indisponible pour le moment : tes données restent sur ce téléphone.';render();return}
+ const{data,error}=await sb.from('docs').select('id,data').limit(5000);if(error){problem='Sauvegarde en ligne indisponible pour le moment : tes données restent sur ce téléphone. (Détail : '+[error.code,error.message].filter(Boolean).join(' ').slice(0,160)+')';render();return}
  if(!data.length){for(const o of loc)await cPut(o);return}
  const ids=new Set(data.map(r=>r.id)),mine=loc.filter(o=>!ids.has(o.id)&&!(localStorage.getItem('sp-who')===me.id));for(const o of mine)await cPut(o);
  apply([...data.map(r=>({id:r.id,data:()=>r.data})),...mine.map(o=>({id:o.id,data:()=>o}))]);local();try{localStorage.setItem('sp-who',me.id)}catch(e){}problem='';render()}
