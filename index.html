@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
+<html lang="fr" data-th="b"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-title" content="Sport+">
 <meta name="application-name" content="Sport+">
-<meta name="build" content="202612152335">
+<meta name="build" content="202612152340">
 <script>(function(){if(!/github\.io$/.test(location.hostname))return;if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});var B=document.querySelector('meta[name=build]').content;function chk(){fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var m=h.match(/name="build" content="([^"]+)"/);if(!m||m[1]===B)return;try{if(localStorage.getItem('sp-upd')===m[1])return;localStorage.setItem('sp-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+m[1])}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()})})();</script>
 <title>Sport+</title>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#e30613">
+<meta name="theme-color" content="#000000">
 <style>#logo{display:block;flex:none}#logo img{width:46px;height:46px;object-fit:contain;display:block;filter:drop-shadow(0 1px 2px #0006)}</style>
 <meta name="claude:search" content="Application d'entraînement en français pour sports collectifs, Hyrox, CrossFit, musculation et endurance. Programme calculé jusqu'à la compétition, bibliothèque de séances détaillées, records et charges, création de profil en cinq écrans, générateur de séances muscu et CrossFit avec silhouette cliquable, démonstrations animées et mode guidé, coach quotidien, mode vacances, repos et blessure avec rééducation, minuteur EMOM, AMRAP et Tabata, simulateur Hyrox. Semaine type modifiable jour par jour. Fond au choix : dégradé animé, clair, salle de sport, montagne, jaune et noir, ou une photo ; les couleurs du texte s'adaptent. Autres noms : coach sportif, préparation physique, training log.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -46,6 +46,37 @@ section{padding:26px 0 4px}
 #hero.ph .w{padding-bottom:34px}
 @media (prefers-reduced-motion:reduce){#hph.on{animation:none}}
 </style>
+<style>/* Style « Noir premium » */
+html[data-th=b]{--bg:#000!important;--soft:#111113!important;--line:#232327!important;--ink:#f5f5f7!important;--mut:#8e8e93!important;--acc:#d7ff3b!important;--track:#d7ff3b!important}
+html[data-th=b] body{font-family:Barlow,-apple-system,system-ui,sans-serif}
+html[data-th=b] h2{font-size:28px;letter-spacing:-.01em}
+html[data-th=b] #pan{background:#000}
+html[data-th=b] #mq{display:none}
+html[data-th=b] #hph::after{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.2) 40%,rgba(0,0,0,.7) 75%,#000 100%)}
+html[data-th=b] .bib h1 span{background:none;color:#d7ff3b;padding:0;font-size:18px;letter-spacing:.14em;text-transform:uppercase;box-shadow:none!important}
+html[data-th=b] .bib .big{font-weight:800;letter-spacing:-.04em}
+html[data-th=b] .prog div span{background:#d7ff3b}
+html[data-th=b] .td{background:#111113!important;color:#f5f5f7!important;border:1px solid #232327;border-radius:24px;background-image:none!important}
+html[data-th=b] .td .bi{opacity:.9;color:#d7ff3b;right:14px;top:14px}html[data-th=b] .td .bi .ic{width:34px;height:34px;stroke-width:2}
+html[data-th=b] .td h3{font-family:Barlow,system-ui,sans-serif;font-weight:700;font-size:28px;letter-spacing:-.01em}
+html[data-th=b] .td li{border-color:#232327}
+html[data-th=b] .td .btn{background:#d7ff3b;color:#000}
+html[data-th=b] .it{background:#0e0e10;border:1px solid #1d1d20;border-radius:18px;padding:14px;margin-bottom:8px}
+html[data-th=b] .it .d{color:#d7ff3b}
+html[data-th=b] .btn{border-radius:999px}html[data-th=b] .btn.y{background:#d7ff3b;color:#000}html[data-th=b] .btn.o{border-width:1px}
+html[data-th=b] .seg button{border-radius:999px;border-width:1px;background:#111113}html[data-th=b] .seg button[aria-pressed=true]{background:#f5f5f7;color:#000}
+html[data-th=b] .tag{border-radius:999px;background:#1d1d20!important;color:#f5f5f7!important;font-weight:600}
+html[data-th=b] .st .big{color:#d7ff3b}
+html[data-th=b] nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding-bottom:0;border-radius:30px;background:rgba(22,22,24,.78);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid #2a2a2e;box-shadow:0 10px 30px #000c}
+html[data-th=b] nav button[aria-current=page]{color:#d7ff3b;box-shadow:none}
+html[data-th=b] nav #bAdd{background:#d7ff3b;color:#000}
+html[data-th=b] .note{border-radius:18px;border-width:1px}
+html[data-th=b] .co{background:#111113!important;color:#f5f5f7!important;border:1px solid #232327;border-radius:24px;background-image:none!important}
+html[data-th=b] .co .btn.o{color:#f5f5f7;border-color:#3a3a3e}
+html[data-th=b] .co::before,html[data-th=b] .co::after{display:none}
+html[data-th=b] .strip i{background:#1d1d20!important;color:#d7ff3b!important}
+html[data-th=b] .strip .now{background:#d7ff3b22;box-shadow:inset 0 0 0 1px #d7ff3b}
+html[data-th] .co::after{display:none}</style>
 </head><body>
 <style>
 #bg{pointer-events:none;position:fixed;inset:0 0 -180px;transform-origin:top;z-index:0;overflow:hidden;background:var(--bg)}#bg svg,#bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
