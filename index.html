@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-title" content="Sport+">
 <meta name="application-name" content="Sport+">
-<meta name="build" content="202612152142">
+<meta name="build" content="202612152148">
 <script>(function(){if(!/github\.io$/.test(location.hostname))return;if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});var B=document.querySelector('meta[name=build]').content;function chk(){fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var m=h.match(/name="build" content="([^"]+)"/);if(!m||m[1]===B)return;try{if(localStorage.getItem('sp-upd')===m[1])return;localStorage.setItem('sp-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+m[1])}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()})})();</script>
 <title>Sport+</title>
 <link rel="icon" href="icon-192.png">
@@ -570,7 +570,7 @@ const authDlg=(mode='in',msg='')=>{let g=$('#auth');if(!g){g=document.createElem
  g.querySelectorAll('[data-au]').forEach(b=>b.onclick=async()=>{const k=b.dataset.au;if(k==='solo'){try{localStorage.setItem('sp-solo','1')}catch(e){}g.close();return}if(k==='reset'){const em=f.em.value.trim();if(!/.+@.+\..+/.test(em)){er.textContent='Écris d’abord ton e-mail au-dessus.';return}const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});er.textContent=error?'Envoi impossible, réessaie plus tard.':'Si ce compte existe, un e-mail pour changer ton mot de passe vient de partir.';return}authDlg(k)});
  f.onsubmit=async e=>{e.preventDefault();er.textContent='';const em=f.em.value.trim(),pw=f.pw.value;if(!/.+@.+\..+/.test(em)){er.textContent='Vérifie ton e-mail.';return}if(pw.length<6){er.textContent='Le mot de passe doit faire au moins 6 caractères.';return}
   const b=f.querySelector('.btn.y');b.disabled=true;b.textContent='Un instant…';
-  const r=mode==='in'?await sb.auth.signInWithPassword({email:em,password:pw}):await sb.auth.signUp({email:em,password:pw,options:{data:{prenom:(f.pr&&f.pr.value.trim())||''}}});
+  const r=mode==='in'?await sb.auth.signInWithPassword({email:em,password:pw}):await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+location.pathname,data:{prenom:(f.pr&&f.pr.value.trim())||''}}});
   b.disabled=false;b.textContent=mode==='in'?'Se connecter':'Créer mon compte';
   if(r.error){const m=r.error.message||'';er.textContent=/invalid login/i.test(m)?'E-mail ou mot de passe incorrect.':/already registered|already exists/i.test(m)?'Un compte existe déjà avec cet e-mail : connecte-toi.':/rate limit/i.test(m)?'Trop d’essais : patiente quelques minutes.':/network|fetch/i.test(m)?'Pas de connexion internet.':'Impossible pour le moment : '+m;return}
   if(!r.data.session){er.textContent='Compte créé. Ouvre l’e-mail de confirmation, puis connecte-toi.';authDlg('in','Compte créé : confirme ton e-mail, puis connecte-toi.');return}
