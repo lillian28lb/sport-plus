@@ -14,4 +14,4 @@ Photos du dossier img/ : [Unsplash](https://unsplash.com), licence Unsplash (usa
 
 ## Voix du coach (finishers en vidéo)
 
-`voix/` : 621 phrases générées à l'avance avec la voix de synthèse [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) (modèle sous licence OpenRAIL-M, paquet npm `@3sln/donki-lle-voice-multi`). `voix/voix.json` relie chaque phrase à son fichier. Une phrase sans fichier est dite par la voix du téléphone ou remplacée.
+`voix/` : 632 phrases générées à l'avance avec la voix de synthèse [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) (modèle sous licence OpenRAIL-M, paquet npm `@3sln/donki-lle-voice-multi`). `voix/voix.json` relie chaque phrase à son fichier. Une phrase sans fichier est dite par la voix du téléphone ou remplacée.
